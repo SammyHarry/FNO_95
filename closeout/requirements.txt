@@ -1,0 +1,14 @@
+imageio-ffmpeg
+jupyter
+matplotlib
+numpy
+opencv-python
+pandas>=2.2
+pillow
+scipy
+folium
+m3u8
+requests
+tqdm
+ultralytics
+xmltodict
