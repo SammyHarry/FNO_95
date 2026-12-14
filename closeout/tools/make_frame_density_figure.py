@@ -10,17 +10,18 @@ import pandas as pd
 
 project = Path(__file__).resolve().parent.parent
 data = Path(os.environ.get("TRAFFICCHECK_DATA_DIR", project / "data")).expanduser().resolve()
-results = project / "reruns" / "homography"
+capture_id = "20261015T180649Z"
+results = project / "reruns" / capture_id / "homography"
 capture = data / "capture"
 frame_index = 3518
 frames = pd.read_csv(data / "tracking" / "camera_4363_frame_detections.csv").set_index("frame_index")
 frame = frames.loc[frame_index]
-manifest = pd.read_csv(next(capture.glob("*manifest*.csv"))).set_index("segment_number")
+manifest = pd.read_csv(capture / f"camera_4363_segment_manifest_{capture_id}.csv").set_index("segment_number")
 segment = manifest.loc[frame.segment_number]
 offset = pd.Timestamp(frame.time_utc_estimated) - pd.Timestamp(segment.start_utc)
 local_index = round(offset.total_seconds() * frame.fps)
 t = (pd.Timestamp(frame.time_utc_estimated) - pd.Timestamp(frames.time_utc_estimated.iloc[0])).total_seconds()
-reader = imageio_ffmpeg.read_frames(str(next(capture.glob("*raw_segments*")) / segment.file), pix_fmt="rgb24")
+reader = imageio_ffmpeg.read_frames(str(capture / f"camera_4363_raw_segments_{capture_id}" / segment.file), pix_fmt="rgb24")
 try:
     meta = next(reader)
     assert meta["fps"] == frame.fps

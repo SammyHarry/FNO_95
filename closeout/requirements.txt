@@ -6,7 +6,7 @@ opencv-python
 pandas>=2.2
 pillow
 scipy
-folium
+lap>=0.5.12
 m3u8
 requests
 tqdm
