@@ -2,6 +2,8 @@
 
 The [one-page summary](DATA_390_Pipeline_Summary.pdf) describes how VDOT Camera 4363 and the nearby northbound detector were used to estimate vehicle speeds and traffic density. The October 15, 2026 recording covers about 90 minutes. The analysis here uses the first 30 minutes of saved YOLO and ByteTrack detections.
 
+The [research handoff](DATA_390_Research_Handoff.pdf) adds a second page with the speed and density calculations and a plan to align overlapping camera views, match tracks, and avoid counting the same vehicle twice.
+
 ![Camera frame and processed density at 234.53 seconds](figures/Camera_4363_frame_and_density.png)
 
 | Result | Files |
