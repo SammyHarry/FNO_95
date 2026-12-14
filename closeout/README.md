@@ -2,7 +2,7 @@
 
 The [one-page summary](DATA_390_Pipeline_Summary.pdf) describes how VDOT Camera 4363 and the nearby northbound detector were used to estimate vehicle speeds and traffic density. The October 15, 2026 recording covers about 90 minutes. The analysis here uses the first 30 minutes of saved YOLO and ByteTrack detections.
 
-The main difficulties were detecting vehicles reliably with YOLO, following them across frames with ByteTrack, and reducing an angled view of three lanes to a single distance axis along the highway. The sensor comparison checks aggregate speed. It cannot measure how many vehicles YOLO missed.
+The main difficulties were detecting vehicles reliably with YOLO, following them across frames with ByteTrack, and reducing an angled view of three lanes to a single distance axis along the highway. The sensor comparison checks aggregate speed.
 
 The [research handoff](DATA_390_Research_Handoff.pdf) adds the speed and density calculations, calibration checks for each camera, and two research objectives.
 
