@@ -2,9 +2,11 @@
 
 The [one-page summary](DATA_390_Pipeline_Summary.pdf) describes how VDOT Camera 4363 and the nearby northbound detector were used to estimate vehicle speeds and traffic density. The October 15, 2026 recording covers about 90 minutes. The analysis here uses the first 30 minutes of saved YOLO and ByteTrack detections.
 
+The main difficulties were detecting vehicles reliably with YOLO, following them across frames with ByteTrack, and reducing an angled view of three lanes to a single distance axis along the highway. The sensor comparison checks aggregate speed. It cannot measure how many vehicles YOLO missed.
+
 The [research handoff](DATA_390_Research_Handoff.pdf) adds the speed and density calculations, calibration checks for each camera, and two research objectives.
 
-1. Build a mesoscopic view of I-95 northbound by aligning density and velocity fields from multiple cameras by time and road position. Mark gaps between views as unobserved.
+1. Build a mesoscopic view of I-95 northbound by aligning density and velocity fields from multiple cameras by time and road position. Miles of road can fall between views, so a slowdown may go unseen. Keep these gaps unobserved and test predictions by withholding an intermediate camera’s measurements.
 2. Train a Fourier neural operator (FNO) to forecast how both fields evolve. On a separate recording, compare its forecasts with a baseline that holds the last measured values constant.
 
 ![Camera frame and processed density at 234.53 seconds](figures/Camera_4363_frame_and_density.png)
